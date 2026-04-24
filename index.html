@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Number Converter Toolkit</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#0f172a,#1e3a8a,#38bdf8);
+color:white;
+}
+
+h1{
+margin-top:30px;
+font-size:48px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:18px;
+padding:30px;
+}
+
+.card{
+background:black;
+color:white;
+padding:18px;
+border-radius:18px;
+cursor:pointer;
+font-weight:bold;
+border:2px solid #38bdf8;
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+background:#111827;
+}
+
+.hidden{
+display:none;
+}
+
+#toolBox{
+background:#dbeafe;
+color:black;
+padding:30px;
+width:450px;
+margin:40px auto;
+border-radius:20px;
+box-shadow:0 8px 20px rgba(0,0,0,.35);
+}
+
+#toolTitle{
+background:#1e3a8a;
+color:white;
+padding:15px;
+border-radius:15px;
+display:inline-block;
+font-size:24px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+#toolBox h2,#toolBox h3{
+color:black;
+}
+
+input{
+padding:12px;
+margin:15px;
+width:80%;
+font-size:18px;
+border-radius:8px;
+border:1px solid gray;
+background:white;
+color:black;
+}
+
+input::placeholder{
+color:black;
+}
+
+button{
+padding:12px 25px;
+background:#1e3a8a;
+color:white;
+border:none;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer;
+margin:10px;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+#result{
+color:black;
+font-weight:bold;
+font-size:30px;
+}
+
+footer{
+margin-top:40px;
+padding:25px;
+font-weight:bold;
+line-height:1.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>NUMBER CONVERTER TOOLKIT</h1>
+
+<h3>Marwadi University</h3>
+<h3>Information & Communication Technology (ICT)</h3>
+
+<h2>Select Conversion Type</h2>
+
+
+<div class="grid" id="grid">
+
+<div class="card" onclick="openTool('dec-bcd')">Decimal to BCD</div>
+<div class="card" onclick="openTool('bcd-dec')">BCD to Decimal</div>
+<div class="card" onclick="openTool('bcd-add')">BCD Addition</div>
+<div class="card" onclick="openTool('bcd-ex3')">BCD to Excess-3</div>
+<div class="card" onclick="openTool('dec-ex3')">Decimal to Excess-3</div>
+<div class="card" onclick="openTool('ex3-dec')">Excess-3 to Decimal</div>
+<div class="card" onclick="openTool('ex3-bcd')">Excess-3 to BCD</div>
+
+<div class="card" onclick="openTool('even')">Even Parity</div>
+<div class="card" onclick="openTool('odd')">Odd Parity</div>
+
+<div class="card" onclick="openTool('bin-gray')">Binary to Gray</div>
+<div class="card" onclick="openTool('gray-bin')">Gray to Binary</div>
+
+<div class="card" onclick="openTool('dec-bin')">Decimal to Binary</div>
+<div class="card" onclick="openTool('dec-oct')">Decimal to Octal</div>
+<div class="card" onclick="openTool('dec-hex')">Decimal to Hexadecimal</div>
+
+<div class="card" onclick="openTool('bin-dec')">Binary to Decimal</div>
+<div class="card" onclick="openTool('oct-dec')">Octal to Decimal</div>
+<div class="card" onclick="openTool('hex-dec')">Hexadecimal to Decimal</div>
+
+<div class="card" onclick="openTool('bin-oct')">Binary to Octal</div>
+<div class="card" onclick="openTool('bin-hex')">Binary to Hexadecimal</div>
+
+<div class="card" onclick="openTool('oct-bin')">Octal to Binary</div>
+<div class="card" onclick="openTool('hex-bin')">Hexadecimal to Binary</div>
+
+<div class="card" onclick="openTool('oct-hex')">Octal to Hexadecimal</div>
+<div class="card" onclick="openTool('hex-oct')">Hexadecimal to Octal</div>
+
+</div>
+
+
+<div id="toolBox" class="hidden">
+
+<h3>Selected Conversion Type</h3>
+
+<div id="toolTitle"></div>
+
+<br>
+
+<input id="input" placeholder="Enter Value">
+
+<br>
+
+<button onclick="convert()">Convert</button>
+
+<h2>
+Result:
+<span id="result"></span>
+</h2>
+
+<button onclick="goBack()">Back</button>
+
+</div>
+
+
+<footer>
+
+MARWADI UNIVERSITY <br>
+Faculty of Engineering and Technology <br>
+ICT Department <br><br>
+
+Developed by <b>YEDLA AKSHAYA</b><br>
+Enrollment No: 92500133040
+
+</footer>
+
+
+<script>
+
+let current="";
+
+const names={
+"dec-bcd":"Decimal to BCD",
+"bcd-dec":"BCD to Decimal",
+"bcd-add":"BCD Addition",
+"bcd-ex3":"BCD to Excess-3",
+"dec-ex3":"Decimal to Excess-3",
+"ex3-dec":"Excess-3 to Decimal",
+"ex3-bcd":"Excess-3 to BCD",
+"even":"Even Parity",
+"odd":"Odd Parity",
+"bin-gray":"Binary to Gray",
+"gray-bin":"Gray to Binary",
+"dec-bin":"Decimal to Binary",
+"dec-oct":"Decimal to Octal",
+"dec-hex":"Decimal to Hexadecimal",
+"bin-dec":"Binary to Decimal",
+"oct-dec":"Octal to Decimal",
+"hex-dec":"Hexadecimal to Decimal",
+"bin-oct":"Binary to Octal",
+"bin-hex":"Binary to Hexadecimal",
+"oct-bin":"Octal to Binary",
+"hex-bin":"Hexadecimal to Binary",
+"oct-hex":"Octal to Hexadecimal",
+"hex-oct":"Hexadecimal to Octal"
+};
+
+function openTool(type){
+current=type;
+grid.style.display="none";
+toolBox.classList.remove("hidden");
+toolTitle.innerText=names[type];
+input.value="";
+result.innerText="";
+}
+
+function goBack(){
+grid.style.display="grid";
+toolBox.classList.add("hidden");
+input.value="";
+result.innerText="";
+}
+
+function decimalToBCD(n){
+return n.toString()
+.split('')
+.map(d=>Number(d).toString(2).padStart(4,'0'))
+.join(' ');
+}
+
+/* VALIDATION */
+
+function isBinary(v){
+return /^[01]+$/.test(v);
+}
+
+function isOctal(v){
+return /^[0-7]+$/.test(v);
+}
+
+function isHex(v){
+return /^[0-9A-Fa-f]+$/.test(v);
+}
+
+
+function convert(){
+
+let v=input.value.trim();
+
+let r="";
+
+switch(current){
+
+case "dec-bin":
+r=Number(v).toString(2);
+break;
+
+case "dec-oct":
+r=Number(v).toString(8);
+break;
+
+case "dec-hex":
+r=Number(v).toString(16).toUpperCase();
+break;
+
+
+
+case "bin-dec":
+if(!isBinary(v)){
+r="Invalid Input";
+break;
+}
+r=parseInt(v,2);
+break;
+
+
+
+case "oct-dec":
+if(!isOctal(v)){
+r="Invalid Input";
+break;
+}
+r=parseInt(v,8);
+break;
+
+
+
+case "hex-dec":
+if(!isHex(v)){
+r="Invalid Input";
+break;
+}
+r=parseInt(v,16);
+break;
+
+
+
+case "bin-oct":
+if(!isBinary(v)){
+r="Invalid Input";
+break;
+}
+r=parseInt(v,2).toString(8);
+break;
+
+
+
+case "bin-hex":
+if(!isBinary(v)){
+r="Invalid Input";
+break;
+}
+r=parseInt(v,2).toString(16).toUpperCase();
+break;
+
+
+
+case "oct-bin":
+if(!isOctal(v)){
+r="Invalid Input";
+break;
+}
+r=parseInt(v,8).toString(2);
+break;
+
+
+
+case "hex-bin":
+if(!isHex(v)){
+r="Invalid Input";
+break;
+}
+r=parseInt(v,16).toString(2);
+break;
+
+
+
+case "oct-hex":
+if(!isOctal(v)){
+r="Invalid Input";
+break;
+}
+r=parseInt(v,8).toString(16);
+break;
+
+
+
+case "hex-oct":
+if(!isHex(v)){
+r="Invalid Input";
+break;
+}
+r=parseInt(v,16).toString(8);
+break;
+
+
+
+case "dec-bcd":
+r=decimalToBCD(Number(v));
+break;
+
+
+
+case "bin-gray":
+if(!isBinary(v)){
+r="Invalid Input";
+break;
+}
+r=v[0]+
+v.slice(1)
+.split('')
+.map((b,i)=>b^v[i]).join('');
+break;
+
+
+
+case "gray-bin":
+if(!isBinary(v)){
+r="Invalid Input";
+break;
+}
+let b=v[0];
+for(let i=1;i<v.length;i++){
+b+=b[i-1]^v[i];
+}
+r=b;
+break;
+
+
+
+case "even":
+if(!isBinary(v)){
+r="Invalid Input";
+break;
+}
+r=(v.split('').reduce((a,b)=>a+Number(b),0)%2===0)
+?"Even":"Odd";
+break;
+
+
+
+case "odd":
+if(!isBinary(v)){
+r="Invalid Input";
+break;
+}
+r=(v.split('').reduce((a,b)=>a+Number(b),0)%2!==0)
+?"Odd":"Even";
+break;
+
+
+
+default:
+r="Ready";
+
+}
+
+result.innerText=r;
+
+}
+
+</script>
+
+</body>
+</html>
